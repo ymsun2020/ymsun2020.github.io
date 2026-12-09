@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Yiming Sun (孙翊铭) | Fudan University</title>
+    <meta
+      name="description"
+      content="Yiming Sun, Ph.D. student at Fudan University. Research on multimodal models, GUI and robot agents, AI safety and security."
+    />
+    <link rel="icon" href="assets/avatar.jpg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a class="brand" href="#about">Yiming Sun <span>孙翊铭</span></a>
+        <nav>
+          <a href="#about" class="current" data-zh="关于我">About</a
+          ><a href="#publications" data-zh="论文">Publications</a>
+        </nav>
+        <div class="controls">
+          <div class="langs">
+            <button lang="en" aria-pressed="true">EN</button
+            ><button lang="zh-CN" aria-pressed="false">中文</button>
+          </div>
+          <button id="theme" aria-label="Toggle dark mode"></button>
+        </div>
+      </div>
+    </header>
+    <div id="about" class="layout">
+      <aside>
+        <div class="portrait">
+          <img src="assets/avatar.jpg" alt="Yiming Sun’s GitHub avatar" width="136" height="136" />
+        </div>
+        <div class="identity">
+          <h2>Yiming Sun <span>孙翊铭</span></h2>
+          <p data-zh="博士研究生">Ph.D. Student</p>
+          <p data-zh="复旦大学">Fudan University</p>
+        </div>
+        <div class="contact">
+          <span><i data-icon="pin"></i><span data-zh="中国，上海">Shanghai, China</span></span>
+          <a href="mailto:ymsun24@m.fudan.edu.cn"
+            ><i data-icon="mail"></i><span data-zh="邮箱">Email</span></a
+          >
+          <a href="https://github.com/ymsun2020"><i data-icon="github"></i>GitHub</a>
+        </div>
+        <img class="campus" src="assets/campus.svg" alt="" />
+      </aside>
+      <main>
+        <section aria-labelledby="name">
+          <h1 id="name">Yiming Sun <span>孙翊铭</span></h1>
+          <div lang="en" class="bio">
+            <p>
+              I am a Ph.D. student in the College of Computer Science and Artificial Intelligence at
+              <a href="https://www.fudan.edu.cn/">Fudan University</a>, advised by Prof. Mi Zhang
+              (张谧). I received my bachelor’s degree in Computer Science and Technology from
+              <a href="https://www.ecnu.edu.cn/">East China Normal University</a>, where I worked
+              with Assoc. Prof. Yang Li (李洋) and Prof. Changbo Wang (王长波).
+            </p>
+            <p>
+              My research focuses on
+              <strong>multimodal large language models and AI agents</strong>. I study test-time
+              scaling and hallucination mitigation in video models, as well as the safety and
+              robustness of agents that use phones, computers, web browsers, and robots.
+            </p>
+          </div>
+          <div lang="zh-CN" class="bio">
+            <p>
+              我是孙翊铭，现为<a href="https://www.fudan.edu.cn/">复旦大学</a
+              >计算与智能创新学院博士研究生，导师是张谧教授。本科毕业于<a
+                href="https://www.ecnu.edu.cn/"
+                >华东师范大学</a
+              >计算机科学与技术专业，曾在李洋副教授和王长波教授的指导下开展研究。
+            </p>
+            <p>
+              我关注<strong>多模态大模型与智能体的安全性和鲁棒性</strong>。我的研究包括如何在推理时增加计算量以缓解视频模型的幻觉，以及智能体在操作手机、电脑、浏览器和机器人时可能带来的安全风险。
+            </p>
+          </div>
+          <div class="email">
+            <i data-icon="mail"></i
+            ><a href="mailto:ymsun24@m.fudan.edu.cn">ymsun24@m.fudan.edu.cn</a
+            ><button id="copy" aria-label="Copy email address"><i data-icon="copy"></i></button
+            ><small role="status"></small>
+          </div>
+          <h2 data-zh="研究方向">Research Interests</h2>
+          <ul class="topics">
+            <li><i data-icon="layers"></i><span data-zh="多模态大模型">Multimodal LLMs</span></li>
+            <li><i data-icon="desktop"></i><span data-zh="图形界面智能体">GUI Agents</span></li>
+            <li><i data-icon="arm"></i><span data-zh="机器人智能体">Robot-use Agents</span></li>
+            <li>
+              <i data-icon="shield"></i><span data-zh="人工智能安全">AI Safety &amp; Security</span>
+            </li>
+          </ul>
+        </section>
+        <section id="publications">
+          <h2 data-zh="论文">Publications</h2>
+          <div id="papers"></div>
+        </section>
+        <footer>© 2026 Yiming Sun <a href="https://github.com/ymsun2020">GitHub</a></footer>
+      </main>
+    </div>
+  </body>
+</html>
