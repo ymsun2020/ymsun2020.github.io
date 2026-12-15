@@ -44,15 +44,16 @@ const papers = [
     authors: "Yiming Sun*, Fan Yu*, Shaoxiang Chen, Yu Zhang, Junwei Huang, Yang Li, Chenhui Li, Changbo Wang",
     equal: true,
     topics: ["layers", "eye"],
-    venue: "NeurIPS 2024 &amp; TPAMI 2026",
+    versions: {
+      "NeurIPS 2024": "https://arxiv.org/abs/2411.01756",
+      "TPAMI 2026": "https://doi.org/10.1109/TPAMI.2026.3674357",
+    },
     img: "tracker.jpg",
     desc: [
       "ChatTracker uses tracking feedback to refine a target’s description as its appearance changes across frames.",
       "ChatTracker 利用跟踪反馈迭代修正目标的文本描述，以适应目标在视频中的外观变化。",
     ],
     links: {
-      "NeurIPS 2024": "https://arxiv.org/abs/2411.01756",
-      "TPAMI 2026": "https://doi.org/10.1109/TPAMI.2026.3674357",
       Project: home + "ChatTrackerV2_website/",
       GitHub: "https://github.com/10225102484/Chattracker",
     },
@@ -108,14 +109,19 @@ const work = [
 function row(p, zh) {
   const tags = p.topics.map((icon) => {
     const label = $(`.topics [data-icon="${icon}"] + span`).textContent;
-    return `<span class="category">${label}</span>`;
+    return `<span class="category" data-topic="${icon}">${label}</span>`;
   }).join("");
   const authors = p.authors.replace("Yiming Sun", "<strong>Yiming Sun</strong>")
     .replaceAll("*", "<sup>*</sup>");
   const note = p.equal
     ? `<div class="note">* ${zh ? "共同第一作者（NeurIPS 2024）" : "Equal contribution (NeurIPS 2024)"}</div>`
     : "";
-  const href = Object.values(p.links)[0];
+  const href = Object.values(p.versions || p.links)[0];
+  const venue = p.versions
+    ? svg("paper") + Object.entries(p.versions)
+        .map(([label, url]) => `<a href="${url}">${label}</a>`)
+        .join(" &amp; ")
+    : zh ? p.venue.replace("Preprint", "预印本") : p.venue;
   const links = Object.entries(p.links)
     .map(
       ([label, url]) =>
@@ -130,11 +136,12 @@ function row(p, zh) {
   return `<article>
     <a class="thumb" tabindex="-1" aria-hidden="true" href="${href}"><img src="assets/${p.img}" alt=""></a>
     <div>
-      <div class="meta">${tags}<span class="venue">${zh ? p.venue.replace("Preprint", "预印本") : p.venue}</span></div>
+      <div class="venue">${venue}</div>
       <h3><a href="${href}">${p.title}</a></h3>
       <div class="authors">${authors}</div>${note}
       <p>${p.desc[+zh]}</p>
       <div class="links">${links}</div>
+      <div class="tags">${tags}</div>
     </div>
   </article>`;
 }

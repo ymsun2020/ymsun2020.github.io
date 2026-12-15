@@ -333,10 +333,11 @@ article:last-child {
   object-fit: contain;
   display: block;
 }
-.meta {
+.tags {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+  margin-top: 12px;
 }
 .category,
 .venue {
@@ -350,11 +351,27 @@ article:last-child {
   background: var(--tint);
   vertical-align: top;
 }
+.venue svg {
+  vertical-align: -0.18em;
+  margin-right: 6px;
+}
 .category {
-  background: var(--quiet);
-  color: var(--muted);
+  border-radius: 99px;
+  padding: 2px 10px;
+  letter-spacing: normal;
+  background: hsl(var(--hue) 60% 96%);
+  color: hsl(var(--hue) 52% 33%);
   font-weight: 550;
 }
+.dark .category {
+  background: hsl(var(--hue) 36% 21%);
+  color: hsl(var(--hue) 74% 81%);
+}
+.category[data-topic="layers"] { --hue: 258; }
+.category[data-topic="eye"] { --hue: 170; }
+.category[data-topic="desktop"] { --hue: 208; }
+.category[data-topic="arm"] { --hue: 29; }
+.category[data-topic="shield"] { --hue: 344; }
 .note {
   font-size: 0.82rem;
   color: var(--muted);
