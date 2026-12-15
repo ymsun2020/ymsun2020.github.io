@@ -333,6 +333,12 @@ article:last-child {
   object-fit: contain;
   display: block;
 }
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.category,
 .venue {
   display: inline-block;
   font-size: 0.79rem;
@@ -343,6 +349,19 @@ article:last-child {
   border-radius: 5px;
   background: var(--tint);
   vertical-align: top;
+}
+.category {
+  background: var(--quiet);
+  color: var(--muted);
+  font-weight: 550;
+}
+.note {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.authors sup {
+  line-height: 0;
+  color: var(--accent);
 }
 article h3 {
   line-height: 1.38;
@@ -356,8 +375,7 @@ article h3 a {
 article h3 a:hover {
   color: var(--accent);
 }
-.authors,
-details {
+.authors {
   font-size: 0.91rem;
   line-height: 1.55;
 }
@@ -373,21 +391,13 @@ article p {
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 8px 18px;
   font-size: 0.9rem;
   font-weight: 550;
   margin-top: 10px;
 }
 .links a {
   gap: 6px;
-}
-summary {
-  cursor: pointer;
-  color: var(--accent);
-  margin-top: 10px;
-}
-details[open] summary {
-  margin-bottom: 6px;
 }
 footer {
   border-top: 1px solid var(--line);

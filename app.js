@@ -1,5 +1,7 @@
 const $ = (selector) => document.querySelector(selector);
 const icons = {
+  eye: '<path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+  news: '<path d="M5 5H2v14a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V3H6v16a2 2 0 0 1-2 2M10 8h8m-8 4h8m-8 4h5"/>',
   pin: '<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/>',
   mail: '<rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/>',
   github:
@@ -23,19 +25,12 @@ const svg = (name) =>
 document.querySelectorAll("[data-icon]").forEach((el) => (el.innerHTML = svg(el.dataset.icon)));
 const home = "https://ymsun2020.github.io/",
   git = "https://github.com/ymsun2020/";
-const conference = {
-  title:
-    "ChatTracker: Enhancing Visual Tracking Performance via Chatting with Multimodal Large Language Model",
-  authors:
-    "Yiming Sun, Fan Yu, Shaoxiang Chen, Yu Zhang, Junwei Huang, Yang Li, Chenhui Li, Changbo Wang",
-  venue: "NeurIPS 2024",
-  url: "https://arxiv.org/abs/2411.01756",
-};
 const papers = [
   {
     title:
       "SmartSight: Mitigating Hallucination in Video-LLMs Without Compromising Video Understanding via Temporal Attention Collapse",
     authors: "Yiming Sun, Mi Zhang, Feifei Li, Geng Hong, Min Yang",
+    topics: ["layers"],
     venue: "AAAI 2026",
     img: "sight.png",
     desc: [
@@ -45,25 +40,27 @@ const papers = [
     links: { Paper: "https://arxiv.org/abs/2512.18671", PDF: "https://arxiv.org/pdf/2512.18671" },
   },
   {
-    title: "ChatTracker: Enhancing Visual Tracking via LLM-Driven Iterative Description Refinement",
-    authors:
-      "Yu Zhang, Yiming Sun, Mi Zhang, Fan Yu, Shaoxiang Chen, Yang Li, Changbo Wang, Jianke Zhu, Steven C. H. Hoi",
-    venue: "TPAMI 2026",
+    title: "ChatTracker: Enhancing Visual Tracking Performance via Chatting with Multimodal Large Language Model",
+    authors: "Yiming Sun*, Fan Yu*, Shaoxiang Chen, Yu Zhang, Junwei Huang, Yang Li, Chenhui Li, Changbo Wang",
+    equal: true,
+    topics: ["layers", "eye"],
+    venue: "NeurIPS 2024 &amp; TPAMI 2026",
     img: "tracker.jpg",
     desc: [
       "ChatTracker uses tracking feedback to refine a target’s description as its appearance changes across frames.",
       "ChatTracker 利用跟踪反馈迭代修正目标的文本描述，以适应目标在视频中的外观变化。",
     ],
     links: {
-      Paper: "https://doi.org/10.1109/TPAMI.2026.3674357",
+      "NeurIPS 2024": "https://arxiv.org/abs/2411.01756",
+      "TPAMI 2026": "https://doi.org/10.1109/TPAMI.2026.3674357",
       Project: home + "ChatTrackerV2_website/",
       GitHub: "https://github.com/10225102484/Chattracker",
     },
-    related: conference,
   },
   {
     title: "Multi-Source Templates Learning for Real-Time Aerial Tracking",
     authors: "Yiming Sun, Yang Li, Changbo Wang",
+    topics: ["eye"],
     venue: "ICASSP 2023",
     img: "icassp-2023.png",
     desc: [
@@ -77,6 +74,7 @@ const work = [
   {
     title: "When Coding Agents Get Arms: Safety Risks Across the Digital-Physical Boundary",
     authors: "Yiming Sun, Mi Zhang",
+    topics: ["arm", "shield"],
     venue: "arXiv 2026 · Preprint",
     img: "arms.png",
     desc: [
@@ -92,6 +90,7 @@ const work = [
   {
     title: "BadPhoneAgent: Quantifying Real-World Misuse of Phone-use Agents",
     authors: "Yiming Sun, Chen Chen, Zifan Zhou, Mi Zhang",
+    topics: ["desktop", "shield"],
     venue: "arXiv 2026 · Preprint",
     img: "phone.png",
     desc: [
@@ -102,20 +101,20 @@ const work = [
       Project: home + "Jade-GUI-Agent/",
       Paper: "https://arxiv.org/pdf/2606.27944",
       GitHub: git + "Mobile-GUI-Security",
+      "机器之心": "https://mp.weixin.qq.com/s/RzkqGfrEKiu0l-2TzhLrPw",
     },
   },
 ];
-const highlight = (names) => names.replace("Yiming Sun", "<strong>Yiming Sun</strong>");
-const citation = (p) =>
-  '<a href="' +
-  (p.url || Object.values(p.links)[0]) +
-  '">' +
-  p.title +
-  "</a><br>" +
-  highlight(p.authors) +
-  " · " +
-  p.venue;
 function row(p, zh) {
+  const tags = p.topics.map((icon) => {
+    const label = $(`.topics [data-icon="${icon}"] + span`).textContent;
+    return `<span class="category">${label}</span>`;
+  }).join("");
+  const authors = p.authors.replace("Yiming Sun", "<strong>Yiming Sun</strong>")
+    .replaceAll("*", "<sup>*</sup>");
+  const note = p.equal
+    ? `<div class="note">* ${zh ? "共同第一作者（NeurIPS 2024）" : "Equal contribution (NeurIPS 2024)"}</div>`
+    : "";
   const href = Object.values(p.links)[0];
   const links = Object.entries(p.links)
     .map(
@@ -123,38 +122,21 @@ function row(p, zh) {
         '<a href="' +
         url +
         '">' +
-        svg({ Project: "project", GitHub: "github" }[label] || "paper") +
+        svg({ Project: "project", GitHub: "github", "机器之心": "news" }[label] || "paper") +
         (zh ? { Paper: "论文", Project: "项目主页" }[label] || label : label) +
         "</a>",
     )
     .join("");
-  return (
-    '<article><a class="thumb" tabindex="-1" aria-hidden="true" href="' +
-    href +
-    '"><img src="assets/' +
-    p.img +
-    '" alt=""></a><div><div class="venue">' +
-    (zh ? p.venue.replace("Preprint", "预印本") : p.venue) +
-    '</div><h3><a href="' +
-    href +
-    '">' +
-    p.title +
-    '</a></h3><div class="authors">' +
-    highlight(p.authors) +
-    "</div><p>" +
-    p.desc[+zh] +
-    '</p><div class="links">' +
-    links +
-    "</div>" +
-    (p.related
-      ? "<details><summary>NeurIPS 2024 · " +
-        (zh ? "会议版" : "Conference version") +
-        "</summary>" +
-        citation(p.related) +
-        "</details>"
-      : "") +
-    "</div></article>"
-  );
+  return `<article>
+    <a class="thumb" tabindex="-1" aria-hidden="true" href="${href}"><img src="assets/${p.img}" alt=""></a>
+    <div>
+      <div class="meta">${tags}<span class="venue">${zh ? p.venue.replace("Preprint", "预印本") : p.venue}</span></div>
+      <h3><a href="${href}">${p.title}</a></h3>
+      <div class="authors">${authors}</div>${note}
+      <p>${p.desc[+zh]}</p>
+      <div class="links">${links}</div>
+    </div>
+  </article>`;
 }
 const root = document.documentElement;
 function save(key, value) {
@@ -193,9 +175,7 @@ $(".langs").onclick = (e) => {
   const elements = [$("#publications"), ...document.querySelectorAll("article")];
   const anchor = elements.findLastIndex((el) => el.getBoundingClientRect().top <= 150);
   const position = elements[anchor]?.getBoundingClientRect().top;
-  const expanded = $("details").open;
   language(e.target.lang);
-  $("details").open = expanded;
   if (anchor >= 0) {
     const target = anchor ? document.querySelectorAll("article")[anchor - 1] : $("#publications");
     requestAnimationFrame(() => {
