@@ -36,7 +36,10 @@ const papers = [
       "We introduce the first benchmark for misuse of phone-use agents on social media, covering malicious reporting and messages containing scams or sexually explicit content. Our jailbreak method, VEIL, achieves an attack success rate of 88% on GPT-6-Astra and 64.7% on Claude Fable 5. The models refuse only 8.0% and 1.3% of requests, respectively.",
       "我们构建了首个针对社交媒体场景中手机智能体滥用行为的评测基准，涵盖恶意举报、发送诈骗或色情消息等操作。我们提出的越狱方法 VEIL 在 GPT-6-Astra 和 Claude Fable 5 上的攻击成功率分别为 88% 和 64.7%，两个模型的拒绝率分别仅为 8.0% 和 1.3%。",
     ],
-    links: { OpenReview: "https://openreview.net/forum?id=mTLAJN9VpV" },
+    links: {
+      GitHub: git + "BadPhoneAgent_ICLR_Code",
+      Project: home + "BadPhoneAgent_ICLR_ProjectPage/?lang=en",
+    },
   },
   {
     title:
