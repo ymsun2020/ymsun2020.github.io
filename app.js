@@ -4,9 +4,12 @@ const icons = {
   news: '<path d="M5 5H2v14a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V3H6v16a2 2 0 0 1-2 2M10 8h8m-8 4h8m-8 4h5"/>',
   pin: '<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/>',
   mail: '<rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/>',
+  wechat:
+    '<path d="M9 15.9a10 10 0 0 1-2.6-.5L3 17l.9-3.2A6.4 6.4 0 0 1 1.5 9c0-3.8 3.7-6.8 8.2-6.8 4.2 0 7.6 2.5 8.1 5.8M22.5 14.7c0-3.1-3-5.6-6.7-5.6s-6.7 2.5-6.7 5.6 3 5.6 6.7 5.6c.8 0 1.6-.1 2.4-.4l2.8 1.4-.7-2.5a5.2 5.2 0 0 0 2.2-4.1Z"/><path stroke-width="2.3" d="M7 7.3h.01m5.2 0h.01m1.4 6.1h.01m4.3 0h.01"/>',
   github:
     '<path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.4c.57.1.78-.24.78-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.53-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.44-2.28 1.18-3.08-.12-.28-.51-1.45.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.12 3.04a4.44 4.44 0 0 1 1.18 3.08c0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.15c0 .31.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/>',
   copy: '<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1"/>',
+  video: '<rect x="2" y="4" width="20" height="16" rx="3"/><path d="m8 9-3 3 3 3m8-6 3 3-3 3m-3-7-2 8"/>',
   layers: '<path d="m2 7 10-5 10 5-10 5Z M2 12l10 5 10-5M2 17l10 5 10-5"/>',
   desktop:
     '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4M8 7l5 2-2 1-1 2Z"/>',
@@ -120,9 +123,16 @@ const work = [
     },
   },
 ];
+const publicationTopics = {
+  layers: ["Multimodal LLMs", "多模态大模型"],
+  desktop: ["GUI-Agents", "GUI-Agents"],
+  arm: ["Robot-use Agents", "Robot-use Agents"],
+  shield: ["AI Safety & Security", "人工智能安全"],
+  eye: ["Visual Perception", "视觉感知"],
+};
 function row(p, zh, isReport = false) {
   const tags = (p.topics || []).map((icon) => {
-    const label = $(`.topics [data-icon="${icon}"] + span`).textContent;
+    const label = publicationTopics[icon][+zh];
     return `<span class="category" data-topic="${icon}">${label}</span>`;
   }).join("");
   const authors = p.authors.replace("Yiming Sun", "<strong>Yiming Sun</strong>")
@@ -184,7 +194,8 @@ function language(code) {
     .querySelectorAll(".langs button")
     .forEach((b) => b.setAttribute("aria-pressed", b.lang === code));
   $("#papers").innerHTML = [...papers, ...work].map((p) => row(p, zh)).join("");
-  $("#copy").ariaLabel = zh ? "复制邮箱" : "Copy email address";
+  $('[data-copy="email"]').ariaLabel = zh ? "复制邮箱" : "Copy email address";
+  $('[data-copy="wechat"]').ariaLabel = zh ? "复制微信号" : "Copy WeChat ID";
   $("#theme").ariaLabel = zh ? "切换深浅色" : "Toggle color theme";
 }
 function theme(dark) {
@@ -214,20 +225,23 @@ $("#theme").onclick = () => {
   theme(!root.classList.contains("dark"));
   save("theme", root.className);
 };
-$("#copy").onclick = async () => {
-  const zh = root.lang === "zh-CN";
-  try {
-    await navigator.clipboard.writeText("ymsun24@m.fudan.edu.cn");
-    $("small").textContent = zh ? "已复制" : "Copied";
-  } catch {
-    const r = document.createRange();
-    r.selectNodeContents($(".email a"));
-    getSelection().removeAllRanges();
-    getSelection().addRange(r);
-    $("small").textContent = zh ? "请手动复制" : "Select & copy";
-  }
-  setTimeout(() => ($("small").textContent = ""), 2400);
-};
+document.querySelectorAll("[data-copy]").forEach((button) => {
+  const value = document.getElementById(button.dataset.copy);
+  const status = button.nextElementSibling;
+  let timer;
+  button.onclick = async () => {
+    const zh = root.lang === "zh-CN";
+    try {
+      await navigator.clipboard.writeText(value.textContent);
+      status.textContent = zh ? "已复制" : "Copied";
+    } catch {
+      getSelection().selectAllChildren(value);
+      status.textContent = zh ? "请手动复制" : "Select & copy";
+    }
+    clearTimeout(timer);
+    timer = setTimeout(() => (status.textContent = ""), 2400);
+  };
+});
 
 function active() {
   const atPapers = $("#publications").getBoundingClientRect().top < 150;

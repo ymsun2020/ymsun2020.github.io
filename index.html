@@ -6,11 +6,11 @@
     <title>Yiming Sun (孙翊铭) | Fudan University</title>
     <meta
       name="description"
-      content="Yiming Sun, Ph.D. student at Fudan University. Research on visual perception, multimodal models, GUI and robot agents, AI safety and security."
+      content="Yiming Sun, Ph.D. student at Fudan University. Research on test-time scaling for multimodal LLMs, GUI-Agents, robot-use agents, and Agentic Code2Video."
     />
     <link rel="icon" href="assets/avatar.jpg" />
-    <link rel="stylesheet" href="style.css?v=badphoneagent-report" />
-    <script defer src="app.js?v=badphoneagent-report"></script>
+    <link rel="stylesheet" href="style.css?v=code2video" />
+    <script defer src="app.js?v=code2video"></script>
   </head>
   <body>
     <header>
@@ -59,10 +59,9 @@
               where I worked with Assoc. Prof. <a href="https://ihpdep.github.io/">Yang Li (李洋)</a> and Prof. Changbo Wang (王长波).
             </p>
             <p>
-              My research focuses on
-              <strong>visual perception, multimodal large language models, and AI agents</strong>. I study test-time
-              scaling and hallucination mitigation in video models, as well as the safety and
-              robustness of agents that use phones, computers, web browsers, and robots.
+              I study <strong>test-time scaling</strong> for multimodal large language models, particularly
+              video large language models (Video LLMs). I also work on <strong>GUI-Agents</strong>,
+              <strong>Robot-use Agents</strong>, and <strong>Agentic Code2Video</strong>.
             </p>
           </div>
           <div lang="zh-CN" class="bio">
@@ -70,24 +69,28 @@
               我是孙翊铭，现为复旦大学计算与智能创新学院博士研究生，导师是<a href="https://mi-zhang-fdu.github.io/index.chn.html">张谧</a>教授。本科毕业于华东师范大学计算机科学与技术专业，曾在<a href="https://ihpdep.github.io/">李洋</a>副教授和王长波教授的指导下开展研究。
             </p>
             <p>
-              我的研究方向包括<strong>视觉感知、多模态大模型和智能体</strong>，尤其关注模型与智能体的安全性和鲁棒性。我的研究包括如何在推理时增加计算量以缓解视频模型的幻觉，以及智能体在操作手机、电脑、浏览器和机器人时可能带来的安全风险。
+              我研究多模态大模型（Multimodal LLMs）的 <strong>test-time scaling</strong>，尤其关注视频大语言模型（Video LLMs）。我的研究还包括 <strong>GUI-Agents</strong>、<strong>Robot-use Agents</strong> 和 <strong>Agentic Code2Video</strong>。
             </p>
           </div>
-          <div class="email">
-            <i data-icon="mail"></i
-            ><a href="mailto:ymsun24@m.fudan.edu.cn">ymsun24@m.fudan.edu.cn</a
-            ><button id="copy" aria-label="Copy email address"><i data-icon="copy"></i></button
-            ><small role="status"></small>
+          <div class="contact-row email">
+            <i data-icon="mail"></i>
+            <a id="email" href="mailto:ymsun24@m.fudan.edu.cn">ymsun24@m.fudan.edu.cn</a>
+            <button data-copy="email" aria-label="Copy email address"><i data-icon="copy"></i></button>
+            <small role="status"></small>
+          </div>
+          <div class="contact-row wechat">
+            <i data-icon="wechat"></i>
+            <span><span data-zh="微信号">WeChat ID</span> <span id="wechat">ymsun2020</span></span>
+            <button data-copy="wechat" aria-label="Copy WeChat ID"><i data-icon="copy"></i></button>
+            <small role="status"></small>
+            <span class="wechat-note" data-zh="添加好友时，请备注来意。">Please include a brief note about why you’re reaching out.</span>
           </div>
           <h2 data-zh="研究方向">Research Interests</h2>
-          <ul class="topics">
-            <li><i data-icon="layers"></i><span data-zh="多模态大模型">Multimodal LLMs</span></li>
-            <li><i data-icon="desktop"></i><span data-zh="图形界面智能体">GUI Agents</span></li>
-            <li><i data-icon="arm"></i><span data-zh="机器人智能体">Robot-use Agents</span></li>
-            <li>
-              <i data-icon="shield"></i><span data-zh="人工智能安全">AI Safety &amp; Security</span>
-            </li>
-            <li><i data-icon="eye"></i><span data-zh="视觉感知">Visual Perception</span></li>
+          <ul class="topics" lang="en">
+            <li><i data-icon="layers"></i><span>Test-Time Scaling</span></li>
+            <li><i data-icon="desktop"></i><span>GUI-Agents</span></li>
+            <li><i data-icon="arm"></i><span>Robot-use Agents</span></li>
+            <li><i data-icon="video"></i><span>Agentic Code2Video</span></li>
           </ul>
         </section>
         <section id="publications">
