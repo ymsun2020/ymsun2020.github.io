@@ -42,6 +42,7 @@ const papers = [
     links: {
       GitHub: git + "BadPhoneAgent_ICLR_Code",
       Project: home + "BadPhoneAgent_ICLR_ProjectPage/?lang=en",
+      arXiv: "https://arxiv.org/pdf/2612.34327",
     },
     previousReport: {
       title: "BadPhoneAgent: Quantifying Real-World Misuse of Phone-use Agents",
