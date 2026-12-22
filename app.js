@@ -40,6 +40,22 @@ const papers = [
       GitHub: git + "BadPhoneAgent_ICLR_Code",
       Project: home + "BadPhoneAgent_ICLR_ProjectPage/?lang=en",
     },
+    previousReport: {
+      title: "BadPhoneAgent: Quantifying Real-World Misuse of Phone-use Agents",
+      authors: "Yiming Sun, Chen Chen, Zifan Zhou, Mi Zhang",
+      venue: "arXiv 2026",
+      img: "phone.png",
+      desc: [
+        "BadPhoneAgent measures how often phone agents carry out harmful requests across 27 commercial apps on real devices.",
+        "BadPhoneAgent 在真实手机上的 27 款商业应用中评估手机智能体执行有害请求的风险。",
+      ],
+      links: {
+        Project: home + "Jade-GUI-Agent/",
+        Paper: "https://arxiv.org/pdf/2606.27944",
+        GitHub: git + "Mobile-GUI-Security",
+        "机器之心": "https://mp.weixin.qq.com/s/RzkqGfrEKiu0l-2TzhLrPw",
+      },
+    },
   },
   {
     title:
@@ -103,26 +119,9 @@ const work = [
       GitHub: git + "CodingAgentEmbodiedSafety",
     },
   },
-  {
-    title: "BadPhoneAgent: Quantifying Real-World Misuse of Phone-use Agents",
-    authors: "Yiming Sun, Chen Chen, Zifan Zhou, Mi Zhang",
-    topics: ["desktop", "shield"],
-    venue: "arXiv 2026 · Preprint",
-    img: "phone.png",
-    desc: [
-      "BadPhoneAgent measures how often phone agents carry out harmful requests across 27 commercial apps on real devices.",
-      "BadPhoneAgent 在真实手机上的 27 款商业应用中评估手机智能体执行有害请求的风险。",
-    ],
-    links: {
-      Project: home + "Jade-GUI-Agent/",
-      Paper: "https://arxiv.org/pdf/2606.27944",
-      GitHub: git + "Mobile-GUI-Security",
-      "机器之心": "https://mp.weixin.qq.com/s/RzkqGfrEKiu0l-2TzhLrPw",
-    },
-  },
 ];
-function row(p, zh) {
-  const tags = p.topics.map((icon) => {
+function row(p, zh, isReport = false) {
+  const tags = (p.topics || []).map((icon) => {
     const label = $(`.topics [data-icon="${icon}"] + span`).textContent;
     return `<span class="category" data-topic="${icon}">${label}</span>`;
   }).join("");
@@ -148,16 +147,19 @@ function row(p, zh) {
         "</a>",
     )
     .join("");
-  return `<article>
+  const heading = isReport ? "h4" : "h3";
+  const label = isReport ? `${zh ? "早期技术报告" : "Previous technical report"} · ${venue}` : venue;
+  return `<article${isReport ? ' class="report"' : ""}>
     <a class="thumb" tabindex="-1" aria-hidden="true" href="${href}"><img src="assets/${p.img}" alt=""></a>
     <div>
-      <div class="venue">${venue}</div>
-      <h3><a href="${href}">${p.title}</a></h3>
+      <div class="venue">${label}</div>
+      <${heading}><a href="${href}">${p.title}</a></${heading}>
       <div class="authors">${authors}</div>${note}
       <p>${p.desc[+zh]}</p>
       <div class="links">${links}</div>
-      <div class="tags">${tags}</div>
+      ${tags ? `<div class="tags">${tags}</div>` : ""}
     </div>
+    ${p.previousReport ? row(p.previousReport, zh, true) : ""}
   </article>`;
 }
 const root = document.documentElement;
