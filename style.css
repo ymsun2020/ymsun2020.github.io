@@ -256,6 +256,7 @@ h1 span {
 .bio p + p {
   margin-top: 14px;
 }
+html[data-chinese="false"] :is(.langs, [lang="zh-CN"]),
 :lang(en) > .bio[lang="zh-CN"],
 :lang(zh-CN) > .bio[lang="en"] {
   display: none;

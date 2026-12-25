@@ -57,7 +57,7 @@ const papers = [
         Project: home + "Jade-GUI-Agent/",
         Paper: "https://arxiv.org/pdf/2606.27944",
         GitHub: git + "Mobile-GUI-Security",
-        "机器之心": "https://mp.weixin.qq.com/s/RzkqGfrEKiu0l-2TzhLrPw",
+        "Media coverage": "https://mp.weixin.qq.com/s/RzkqGfrEKiu0l-2TzhLrPw",
       },
     },
   },
@@ -153,8 +153,8 @@ function row(p, zh, isReport = false) {
         '<a href="' +
         url +
         '">' +
-        svg({ Project: "project", GitHub: "github", "机器之心": "news" }[label] || "paper") +
-        (zh ? { Paper: "论文", Project: "项目主页" }[label] || label : label) +
+        svg({ Project: "project", GitHub: "github", "Media coverage": "news" }[label] || "paper") +
+        (zh ? { Paper: "论文", Project: "项目主页", "Media coverage": "机器之心" }[label] || label : label) +
         "</a>",
     )
     .join("");
@@ -174,6 +174,7 @@ function row(p, zh, isReport = false) {
   </article>`;
 }
 const root = document.documentElement;
+const chineseEnabled = root.dataset.chinese === "true";
 function save(key, value) {
   try {
     localStorage.setItem(key, value);
@@ -185,15 +186,15 @@ function get(key) {
   } catch {}
 }
 function language(code) {
-  const zh = code === "zh-CN";
-  root.lang = code;
+  const zh = chineseEnabled && code === "zh-CN";
+  root.lang = zh ? "zh-CN" : "en";
   document.querySelectorAll("[data-zh]").forEach((el) => {
     el.dataset.en ??= el.innerHTML;
     el.innerHTML = zh ? el.dataset.zh : el.dataset.en;
   });
   document
     .querySelectorAll(".langs button")
-    .forEach((b) => b.setAttribute("aria-pressed", b.lang === code));
+    .forEach((b) => b.setAttribute("aria-pressed", b.lang === root.lang));
   $("#papers").innerHTML = [...papers, ...work].map((p) => row(p, zh)).join("");
   $('[data-copy="email"]').ariaLabel = zh ? "复制邮箱" : "Copy email address";
   $('[data-copy="wechat"]').ariaLabel = zh ? "复制微信号" : "Copy WeChat ID";
@@ -207,7 +208,7 @@ function theme(dark) {
 theme(get("theme") === "dark");
 language(get("language") || "en");
 $(".langs").onclick = (e) => {
-  if (!e.target.lang || root.lang === e.target.lang) return;
+  if (!chineseEnabled || !e.target.lang || root.lang === e.target.lang) return;
   const elements = [$("#publications"), ...document.querySelectorAll("article")];
   const anchor = elements.findLastIndex((el) => el.getBoundingClientRect().top <= 150);
   const position = elements[anchor]?.getBoundingClientRect().top;
